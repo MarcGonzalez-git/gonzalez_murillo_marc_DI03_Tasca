@@ -2,8 +2,13 @@ package rellotge;
 
 import java.io.Serializable;
 import javax.swing.JLabel;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import javax.swing.Timer;
 
-public class RellotgeBean extends JLabel implements Serializable {
+public class RellotgeBean extends JLabel implements Serializable, ActionListener {
 
     private boolean format24H = true;
     private boolean alarmaActiva = false;
@@ -11,7 +16,12 @@ public class RellotgeBean extends JLabel implements Serializable {
     private int minutAlarma = 0;
     private String missatgeAlarma = "Alarma";
     
+    private Timer t;
+    
     public RellotgeBean() {
+        t = new Timer(1000, this);
+        actualitzarHora();
+        t.start();
     }
 
     public boolean isFormat24H() {
@@ -20,6 +30,7 @@ public class RellotgeBean extends JLabel implements Serializable {
 
     public void setFormat24H(boolean format24H) {
         this.format24H = format24H;
+        actualitzarHora();
     }
 
     public boolean isAlarmaActiva() {
@@ -52,6 +63,25 @@ public class RellotgeBean extends JLabel implements Serializable {
 
     public void setMissatgeAlarma(String missatgeAlarma) {
         this.missatgeAlarma = missatgeAlarma;
+    }
+    
+    private void actualitzarHora() {
+        LocalTime horaActual = LocalTime.now();
+        DateTimeFormatter format;
+
+        if (format24H) {
+            format = DateTimeFormatter.ofPattern("HH:mm:ss");
+        } else {
+            format = DateTimeFormatter.ofPattern("hh:mm:ss a");
+        }
+
+        setText(horaActual.format(format));
+        repaint();
+    }
+    
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        actualitzarHora();
     }
     
 }
