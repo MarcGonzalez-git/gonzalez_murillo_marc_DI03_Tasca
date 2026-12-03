@@ -30,6 +30,14 @@ public class RellotgeBean extends JLabel implements Serializable {
         this.alarmaActiva = alarmaActiva;
     }
 
+    public int getHoraAlarma() {
+        return horaAlarma;
+    }
+
+    public void setHoraAlarma(int horaAlarma) {
+        this.horaAlarma = horaAlarma;
+    }
+
     public int getMinutAlarma() {
         return minutAlarma;
     }
