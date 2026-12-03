@@ -18,6 +18,8 @@ public class RellotgeBean extends JLabel implements Serializable, ActionListener
     
     private Timer t;
     
+    private AlarmaListener receptor;
+    
     public RellotgeBean() {
         t = new Timer(1000, this);
         actualitzarHora();
@@ -77,6 +79,22 @@ public class RellotgeBean extends JLabel implements Serializable, ActionListener
 
         setText(horaActual.format(format));
         repaint();
+    }
+    
+    public void addAlarmaListener(AlarmaListener receptor) {
+        this.receptor = receptor;
+    }
+
+    public void removeAlarmaListener(AlarmaListener receptor) {
+        if (this.receptor == receptor) {
+            this.receptor = null;
+        }
+    }
+    
+    private void llançarAlarma() {
+        if (receptor != null) {
+            receptor.capturarAlarma(new AlarmaEvent(this));
+        }
     }
     
     @Override
