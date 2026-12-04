@@ -20,6 +20,8 @@ public class RellotgeBean extends JLabel implements Serializable, ActionListener
     
     private AlarmaListener receptor;
     
+    private boolean alarmaLlançada = false;
+    
     public RellotgeBean() {
         t = new Timer(1000, this);
         actualitzarHora();
@@ -48,6 +50,10 @@ public class RellotgeBean extends JLabel implements Serializable, ActionListener
     }
 
     public void setHoraAlarma(int horaAlarma) {
+        if (horaAlarma < 0 || horaAlarma > 23) {
+            throw new IllegalArgumentException("L'hora ha d'estar entre 0 i 23");
+        }
+        
         this.horaAlarma = horaAlarma;
     }
 
@@ -56,6 +62,10 @@ public class RellotgeBean extends JLabel implements Serializable, ActionListener
     }
 
     public void setMinutAlarma(int minutAlarma) {
+        if (minutAlarma < 0 || minutAlarma > 59) {
+            throw new IllegalArgumentException("El minut ha d'estar entre 0 i 59");
+        }
+        
         this.minutAlarma = minutAlarma;
     }
 
@@ -97,9 +107,25 @@ public class RellotgeBean extends JLabel implements Serializable, ActionListener
         }
     }
     
+    private void comprovarAlarma() {
+        LocalTime horaActual = LocalTime.now();
+
+        if (alarmaActiva && horaActual.getHour() == horaAlarma && horaActual.getMinute() == minutAlarma) {
+
+            if (!alarmaLlançada) {
+                alarmaLlançada = true;
+                llançarAlarma();
+            }
+
+        } else {
+            alarmaLlançada = false;
+        }
+    }
+    
     @Override
     public void actionPerformed(ActionEvent e) {
         actualitzarHora();
+        comprovarAlarma();
     }
     
 }
