@@ -54,11 +54,11 @@ public class FormulariProva extends javax.swing.JFrame {
 
         jLabelHora.setText("Hora:");
 
-        jSpinnerHora.setModel(new javax.swing.SpinnerNumberModel(0, null, 23, 1));
+        jSpinnerHora.setModel(new javax.swing.SpinnerNumberModel(0, 0, 23, 1));
 
         jLabelMinut.setText("Minut:");
 
-        jSpinnerMinut.setModel(new javax.swing.SpinnerNumberModel(0, null, 59, 1));
+        jSpinnerMinut.setModel(new javax.swing.SpinnerNumberModel(0, 0, 59, 1));
 
         jLabelMissatge.setText("Missatge de l'alarma:");
 
